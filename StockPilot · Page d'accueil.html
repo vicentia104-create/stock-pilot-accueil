@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockPilot · Gérez votre stock et votre caisse depuis votre téléphone</title>
+<meta name="claude:search" content="Page d'accueil animée de StockPilot, une application mobile de gestion de stock et de caisse pour boutiques, en FCFA. Le visiteur découvre les fonctions, les trois plans d'abonnement et choisit un bouton de téléchargement iPhone ou Android. Style vert foncé, vert vif et jaune, avec un téléphone animé et des apparitions au défilement. Disponible en français et en anglais.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g900:#04391f;--g800:#06512c;--g600:#0a7a46;--lime:#58e21c;--gt:#066337;--yellow:#ffd60a;--bg:#f1f3fb;--card:#fff;--ink:#0f172a;--muted:#566075;--line:#e1e5f0;--r:22px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:16px;font:700 16px/1 inherit;font-family:inherit;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn-lime{background:var(--lime);color:#062b12;box-shadow:0 10px 30px -8px rgba(88,226,28,.7)}
+.btn-glass{background:rgba(255,255,255,.2);color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.btn-dark{background:var(--g900);color:#fff}
+.btn-yellow{background:var(--yellow);color:#241c00}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 8v8M12 8v8M16 8v8"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M8 16v-5M12 16V8M16 16v-8"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14a6.5 6.5 0 0 1 3 6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9 5.5 4h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9"/><path d="M5 12v8h14v-8"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+</defs>
+</svg>
+
+<!-- ============ NAVIGATION ============ -->
+<style>
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(4,57,31,.94);backdrop-filter:blur(10px);box-shadow:0 6px 24px -10px rgba(0,0,0,.4)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;flex:none;white-space:nowrap;color:#fff;text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo i{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:var(--lime);color:#062b12}
+.logo svg{display:block;flex:none;width:22px;height:22px}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav ul a{color:rgba(255,255,255,.96);text-decoration:none;font-weight:600;font-size:15px}
+.nav ul a:hover{color:#fff}
+.nav .btn{min-height:44px;padding:0 18px;font-size:14.5px}
+.nav .right{display:flex;align-items:center;gap:10px;flex:none}
+.nav .btn .dl-ic{display:none;width:20px;height:20px}
+.lang{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:14px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.5);color:#fff;font-weight:700;font-size:14.5px;font-family:inherit;cursor:pointer;transition:background .2s}
+.lang:hover{background:rgba(255,255,255,.26)}
+.lang svg{display:block;width:18px;height:18px}
+@media(max-width:860px){.nav ul{display:none}}
+@media(max-width:480px){.nav .wrap{height:60px;padding:0 14px}.logo{font-size:18px;gap:8px}.logo i{width:34px;height:34px;border-radius:11px}.logo svg{width:20px;height:20px}.nav .btn{min-height:40px;padding:0 14px;font-size:13.5px;border-radius:13px}.nav .right{gap:8px}.lang{min-height:40px;padding:0 11px;gap:5px;border-radius:13px;font-size:13.5px}.lang svg{width:17px;height:17px}}
+@media(max-width:560px){.nav .btn{padding:0 12px;min-width:44px;justify-content:center}.nav .btn .lbl{display:none}.nav .btn .dl-ic{display:block}}
+</style>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="StockPilot, accueil"><i><svg><use href="#i-box"/></svg></i>StockPilot</a>
+    <ul>
+      <li><a href="#fonctions">Fonctions</a></li>
+      <li><a href="#comment">Comment ça marche</a></li>
+      <li><a href="#tarifs">Tarifs</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ul>
+    <div class="right"><button class="lang" id="langbtn" type="button" aria-label="Switch to English"><svg><use href="#i-globe"/></svg><span>EN</span></button><a class="btn btn-lime" id="navdl" href="#telecharger" aria-label="Télécharger"><svg class="dl-ic"><use href="#i-download"/></svg><span class="lbl">Télécharger</span></a></div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<style>
+.hero{position:relative;background:radial-gradient(1100px 600px at 80% 10%,#0a5a31 0,transparent 60%),linear-gradient(170deg,var(--g900),#021f10);color:#fff;padding:140px 0 120px;overflow:hidden;border-radius:0 0 56px 56px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.pill{max-width:100%;display:inline-flex;align-items:center;gap:8px;background:rgba(88,226,28,.22);color:#eaffdb;border:1px solid rgba(88,226,28,.55);padding:7px 14px;border-radius:99px;font-weight:700;font-size:13.5px}
+.pill b{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(88,226,28,.7)}100%{box-shadow:0 0 0 12px rgba(88,226,28,0)}}
+.hero h1{font-size:clamp(38px,5.4vw,66px);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin:20px 0 20px}
+.hero h1 em{font-style:normal;color:var(--lime);position:relative;z-index:0;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:8px;border-radius:8px;background:var(--yellow);transform-origin:left;transform:scaleX(0);animation:draw 1s .8s forwards cubic-bezier(.2,.7,.2,1);opacity:.9;z-index:-1}
+@keyframes draw{to{transform:scaleX(1)}}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:rgba(255,255,255,.96);font-weight:500;max-width:520px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 18px}
+.cta-row .rec{position:relative}
+.cta-row .rec::after{content:"Pour votre téléphone";position:absolute;top:-11px;left:14px;background:var(--yellow);color:#241c00;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px}
+html[lang=en] .cta-row .rec::after{content:"For your phone"}
+.hero small{color:rgba(255,255,255,.92);font-weight:500;font-size:14px;display:flex;align-items:center;gap:8px}
+.hero small svg{width:16px;height:16px;color:var(--lime)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.2;pointer-events:none}
+.b1{width:340px;height:340px;background:var(--lime);right:-80px;top:80px;animation:drift 14s ease-in-out infinite alternate}
+.b2{width:260px;height:260px;background:var(--yellow);left:-90px;bottom:-60px;opacity:.1;animation:drift 18s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(-40px,50px) scale(1.15)}}
+/* phone */
+.stage{position:relative;display:flex;justify-content:center;perspective:1200px}
+.pw{position:relative;flex:none;width:292px;height:600px;transform:rotateY(-10deg) rotateX(4deg) rotate(2deg);animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:rotateY(-6deg) rotateX(2deg) rotate(1deg) translateY(-14px)}}
+.phone{position:absolute;left:0;top:0;width:292px;height:600px;border-radius:44px;background:#0b0f14;padding:10px;box-shadow:0 50px 90px -30px rgba(0,0,0,.7),0 0 0 2px #2a3340 inset;transform-origin:0 0}
+.screen{position:relative;width:100%;height:100%;border-radius:34px;background:var(--bg);overflow:hidden;color:var(--ink)}
+.notch{position:absolute;top:8px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:99px;background:#0b0f14;z-index:5}
+.scr{position:absolute;inset:0;opacity:0;animation:cyc 12s infinite}
+.scr:nth-child(2){animation-delay:4s}.scr:nth-child(3){animation-delay:8s}
+@keyframes cyc{0%{opacity:0;transform:translateY(14px)}4%{opacity:1;transform:none}30%{opacity:1;transform:none}34%{opacity:0}100%{opacity:0}}
+.top{background:var(--g900);color:#fff;padding:44px 16px 54px;border-radius:0 0 26px 26px}
+.top .row{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:13px}
+.top .row i{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:rgba(255,255,255,.15)}
+.top .row svg{width:14px;height:14px}
+.top .lbl{font-size:10.5px;color:rgba(255,255,255,.92);margin-top:12px}
+.top .big{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.top .big span{font-size:12px;font-weight:600;opacity:.8;margin-left:3px}
+.top .tag{display:inline-block;margin-top:8px;background:var(--lime);color:#062b12;font-size:9.5px;font-weight:800;padding:3px 9px;border-radius:99px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px;margin-top:-34px}
+.mc{background:#fff;border-radius:15px;padding:10px 12px;box-shadow:0 8px 20px -10px rgba(10,30,60,.3);font-size:10px;color:var(--muted);font-weight:600}
+.mc.g{background:linear-gradient(135deg,#0c7a43,#1d9a52);color:#d9ffe6}
+.mc b{display:block;font-size:17px;color:var(--ink);letter-spacing:-.02em}
+.mc.g b{color:#fff}
+.panel{margin:10px 12px 0;background:#fff;border-radius:16px;padding:12px;box-shadow:0 8px 20px -12px rgba(10,30,60,.25)}
+.panel h4{margin:0 0 8px;font-size:12px;font-weight:800}
+.bars{display:flex;align-items:flex-end;gap:7px;height:62px}
+.bars i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(var(--lime),#1d9a52);height:var(--h);transform-origin:bottom;animation:grow 12s infinite}
+@keyframes grow{0%{transform:scaleY(0)}6%{transform:scaleY(1)}30%{transform:scaleY(1)}34%,100%{transform:scaleY(0)}}
+.item{display:flex;align-items:center;gap:9px;padding:9px;border-radius:12px;background:var(--bg);margin-bottom:7px;font-size:11px;font-weight:700}
+.item i{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#fff;color:var(--g600);font-style:normal;font-weight:800}
+.item span{margin-left:auto;font-weight:800;color:var(--g600);white-space:nowrap}
+.item small{display:block;color:var(--muted);font-weight:600;font-size:9.5px}
+.total{display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin:6px 2px 10px}
+.pay{display:block;text-align:center;background:var(--lime);color:#062b12;font-weight:800;font-size:12px;padding:11px;border-radius:12px;animation:tap 12s infinite}
+@keyframes tap{0%,18%{transform:scale(1)}21%{transform:scale(.94)}24%,100%{transform:scale(1)}}
+.stk{padding:10px;border-radius:14px;background:var(--bg);margin-bottom:8px}
+.stk .l{display:flex;justify-content:space-between;font-size:11px;font-weight:800}
+.meter{height:7px;background:#dfe4f1;border-radius:9px;margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;width:var(--w);border-radius:9px;background:var(--g600)}
+.meter.low i{background:#f59e0b}
+.warn{display:inline-block;font-size:9px;font-weight:800;color:#7a4b00;background:#ffe9b8;padding:2px 8px;border-radius:99px;margin-top:6px}
+.dock{position:absolute;left:10px;right:10px;bottom:10px;height:52px;background:#fff;border-radius:20px;display:flex;align-items:center;justify-content:space-around;box-shadow:0 -4px 20px -8px rgba(0,0,0,.2);z-index:4}
+.dock svg{width:19px;height:19px;color:#6b7690}
+.dock .on{color:var(--g600)}
+.dock .mid{display:grid;place-items:center;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 5px #fff,0 8px 18px -4px rgba(88,226,28,.8)}
+.dock .mid svg{color:#062b12}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);padding:10px 14px;border-radius:16px;font-size:13px;font-weight:700;box-shadow:0 20px 40px -14px rgba(0,0,0,.45);animation:float 5s ease-in-out infinite}
+.chip i{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#e2fbd2;color:#188a2f}
+.chip svg{width:16px;height:16px}
+.chip small{display:block;font-weight:600;color:var(--muted);font-size:11px}
+.c1{left:-20px;top:120px}
+.c2{right:-26px;bottom:130px;animation-delay:-2.4s}.c2 i{background:#fff0c7;color:#a86a00}
+@keyframes float{50%{transform:translateY(-12px)}}
+.demo{position:absolute;bottom:-34px;font-size:12px;color:rgba(255,255,255,.85)}
+@media(max-width:900px){
+.hero{padding:96px 0 60px;border-radius:0 0 36px 36px}
+.hero .wrap{grid-template-columns:1fr;gap:40px}
+.hero .wrap>div{min-width:0}
+.hero h1 em{white-space:normal;text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:5px;text-underline-offset:6px}
+.hero h1 em::after{display:none}
+.stage{flex-direction:column;align-items:center;gap:18px;perspective:none}
+.pw{order:1;width:230px;height:472px;transform:none;animation:bob2 6s ease-in-out infinite}
+.phone{transform:scale(.7877)}
+.chip{position:static;order:0;max-width:100%;animation:float 5s ease-in-out infinite}
+.c2{order:2}
+.demo{position:static;order:3}
+}
+@keyframes bob2{50%{transform:translateY(-8px)}}
+@media(max-width:520px){.hero h1{font-size:34px}.cta-row .btn{width:100%;justify-content:center}.toggle button{padding:10px 14px;font-size:14px}}
+@media(max-width:400px){.toggle{max-width:100%}.toggle button{padding:10px 12px;font-size:13.5px;line-height:1.2}.toggle button small{display:block;margin:2px 0 0;font-size:11px}}
+</style>
+<section class="hero" id="top">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap">
+    <div>
+      <span class="pill rv"><b></b>30 jours d'essai gratuit, sans paiement</span>
+      <h1 class="rv" style="--d:.08s">Votre stock et votre caisse, <em>enfin sous contrôle</em></h1>
+      <p class="lead rv" style="--d:.16s">StockPilot est l'application de gestion de stock et de caisse pensée pour les boutiques. Vendez en quelques touches, suivez vos produits et sachez chaque soir combien vous avez gagné.</p>
+      <div class="cta-row rv" style="--d:.24s">
+        <a class="btn btn-lime dl-ios" href="https://stock-pilot-six-sand.vercel.app" target="_blank" rel="noopener"><svg><use href="#i-phone"/></svg>Télécharger pour iPhone</a>
+        <a class="btn btn-glass dl-android" href="https://stock-pilot-six-sand.vercel.app" target="_blank" rel="noopener"><svg><use href="#i-phone"/></svg>Télécharger pour Android</a>
+      </div>
+      <small class="rv" style="--d:.32s"><svg><use href="#i-check"/></svg>Installation en moins d'une minute, directement depuis votre téléphone</small>
+    </div>
+    <div class="stage rv" style="--d:.2s">
+      <div class="chip c1"><i><svg><use href="#i-check"/></svg></i><div>Vente enregistrée<small>Le stock se met à jour</small></div></div>
+      <div class="chip c2"><i><svg><use href="#i-bell"/></svg></i><div>Alerte de stock<small>Pensez à réapprovisionner</small></div></div>
+      <div class="pw"><div class="phone">
+        <div class="screen">
+          <div class="notch"></div>
+          <!-- écran 1 : accueil -->
+          <div class="scr">
+            <div class="top">
+              <div class="row"><span style="display:flex;gap:7px;align-items:center"><i><svg><use href="#i-box"/></svg></i>StockPilot</span><i><svg><use href="#i-bell"/></svg></i></div>
+              <div class="lbl">Ventes du jour</div>
+              <div class="big"><span id="count" style="margin:0;font-size:inherit;font-weight:inherit;opacity:1">0</span><span>FCFA</span></div>
+              <span class="tag">Essai gratuit · 30 jours restants</span>
+            </div>
+            <div class="cards"><div class="mc g">Ventes réalisées<b>18</b></div><div class="mc">Panier moyen<b>6 940</b></div></div>
+            <div class="panel"><h4>Évolution des ventes</h4>
+              <div class="bars"><i style="--h:35%"></i><i style="--h:55%;animation-delay:.05s"></i><i style="--h:42%"></i><i style="--h:75%"></i><i style="--h:60%"></i><i style="--h:90%"></i><i style="--h:68%"></i></div>
+            </div>
+          </div>
+          <!-- écran 2 : vente -->
+          <div class="scr">
+            <div class="top" style="padding-bottom:30px"><div class="row"><span>Nouvelle vente</span><i><svg><use href="#i-scan"/></svg></i></div><div class="lbl" style="margin-top:14px">Panier en cours</div></div>
+            <div class="panel" style="margin-top:-14px">
+              <div class="item"><i>S</i><div>Savon de ménage<small>2 × 1 500 FCFA</small></div><span>3 000</span></div>
+              <div class="item"><i>R</i><div>Riz 5 kg<small>1 × 4 500 FCFA</small></div><span>4 500</span></div>
+              <div class="item"><i>H</i><div>Huile 1 L<small>1 × 1 800 FCFA</small></div><span>1 800</span></div>
+              <div class="total"><span>Total</span><span>9 300 FCFA</span></div>
+              <span class="pay">Encaisser</span>
+            </div>
+          </div>
+          <!-- écran 3 : stock -->
+          <div class="scr">
+            <div class="top" style="padding-bottom:30px"><div class="row"><span>Inventaire</span><i><svg><use href="#i-plus"/></svg></i></div><div class="lbl" style="margin-top:14px">3 articles en gestion</div></div>
+            <div class="panel" style="margin-top:-14px">
+              <div class="stk"><div class="l"><span>Savon de ménage</span><span style="color:var(--g600)">48 en stock</span></div><div class="meter"><i style="--w:88%"></i></div></div>
+              <div class="stk"><div class="l"><span>Riz 5 kg</span><span style="color:var(--g600)">22 en stock</span></div><div class="meter"><i style="--w:52%"></i></div></div>
+              <div class="stk"><div class="l"><span>Huile 1 L</span><span style="color:#b45309">3 en stock</span></div><div class="meter low"><i style="--w:12%"></i></div><span class="warn">Sous le seuil d'alerte</span></div>
+            </div>
+          </div>
+          <div class="dock"><svg class="on"><use href="#i-store"/></svg><svg><use href="#i-box"/></svg><span class="mid"><svg><use href="#i-cart"/></svg></span><svg><use href="#i-chart"/></svg><svg><use href="#i-users"/></svg></div>
+        </div>
+      </div></div>
+      <span class="demo">Aperçu illustratif, données d'exemple</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLÈME / PROMESSE ============ -->
+<style>
+.promise{padding:100px 0 30px;text-align:center}
+.eyebrow{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gt);margin-bottom:12px}
+.promise h2,.sec-h h2{font-size:clamp(30px,4vw,48px);line-height:1.1;letter-spacing:-.03em;font-weight:800}
+.promise p{max-width:680px;margin:18px auto 0;color:var(--muted);font-size:18px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px;text-align:left}
+.trio div{background:var(--card);border-radius:var(--r);padding:28px;border:1px solid var(--line)}
+.trio .n{font-size:15px;font-weight:800;color:var(--gt);display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.trio .n s{text-decoration:none;color:#c2410c;background:#ffedd5;padding:3px 10px;border-radius:99px;font-size:12.5px}
+.trio h3{font-size:19px;letter-spacing:-.01em;margin-bottom:6px}
+.trio p{margin:0;font-size:15.5px;color:var(--muted)}
+@media(max-width:820px){.trio{grid-template-columns:1fr}}
+</style>
+<section class="promise">
+  <div class="wrap">
+    <span class="eyebrow rv">Pourquoi StockPilot</span>
+    <h2 class="rv" style="--d:.06s">Fini le cahier qui se perd<br>et les comptes qui ne tombent pas juste</h2>
+    <p class="rv" style="--d:.12s">Un seul outil, dans votre poche, pour savoir ce qui entre, ce qui sort et ce qu'il reste en rayon.</p>
+    <div class="trio">
+      <div class="rv"><div class="n"><s>Avant</s></div><h3>Des ruptures découvertes trop tard</h3><p>Un client demande un produit, et il n'y en a plus depuis une semaine.</p></div>
+      <div class="rv" style="--d:.1s"><div class="n"><s>Avant</s></div><h3>Une caisse qu'on ne comprend plus</h3><p>On compte, on recompte, et la journée se termine sans savoir ce qu'on a vraiment gagné.</p></div>
+      <div class="rv" style="--d:.2s"><div class="n">Avec StockPilot</div><h3>Chaque vente met le stock à jour</h3><p>Vous voyez vos ventes du jour, vos produits qui baissent et votre bénéfice, sans calcul à la main.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FONCTIONS ============ -->
+<style>
+.features{padding:90px 0 40px}
+.sec-h{text-align:center;max-width:720px;margin:0 auto 52px}
+.sec-h p{margin-top:14px;color:var(--muted);font-size:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.fc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px 28px;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+.fc:hover{transform:translateY(-6px);box-shadow:0 26px 50px -26px rgba(4,57,31,.45);border-color:#b7e6c8}
+.fc .ic{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#e5f8dc;color:var(--g600);margin-bottom:18px;transition:transform .35s,background .3s,color .3s}
+.fc:hover .ic{transform:rotate(-8deg) scale(1.08);background:var(--g800);color:var(--lime)}
+.fc .ic svg{width:26px;height:26px}
+.fc h3{font-size:18px;letter-spacing:-.01em;margin-bottom:8px}
+.fc p{margin:0;color:var(--muted);font-size:15px}
+.wide{margin-top:18px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;background:linear-gradient(140deg,var(--g900),var(--g800));color:#fff;border-radius:30px;padding:44px}
+.wide h3{font-size:clamp(24px,3vw,34px);letter-spacing:-.025em;line-height:1.12;margin:10px 0 12px}
+.wide p{margin:0;color:rgba(255,255,255,.96);font-size:16.5px}
+.wide .eyebrow{color:var(--lime)}
+.roles{display:grid;gap:10px}
+.role{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);padding:14px 16px;border-radius:16px;transition:transform .3s,background .3s}
+.role:hover{transform:translateX(8px);background:rgba(255,255,255,.15)}
+.role svg{width:24px;height:24px;color:var(--lime);flex:none}
+.role b{display:block;font-size:16px}
+.role small{color:rgba(255,255,255,.92);font-size:13.5px}
+.role.act{background:var(--lime);border-color:var(--lime);color:#062b12}.role.act svg,.role.act small{color:#0b3a1a}
+@media(max-width:1000px){.grid4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){.wide{grid-template-columns:1fr;padding:30px 24px}}
+@media(max-width:520px){.grid4{grid-template-columns:1fr}}
+</style>
+<section class="features" id="fonctions">
+  <div class="wrap">
+    <div class="sec-h"><span class="eyebrow rv">Fonctions</span><h2 class="rv" style="--d:.06s">Tout ce qu'il faut pour tenir votre boutique</h2><p class="rv" style="--d:.12s">Simple à prendre en main, complet quand votre activité grandit.</p></div>
+    <div class="grid4">
+      <article class="fc rv"><div class="ic"><svg><use href="#i-cart"/></svg></div><h3>Vente en quelques touches</h3><p>Touchez un produit pour l'ajouter au panier, encaissez, et le stock descend tout seul.</p></article>
+      <article class="fc rv" style="--d:.08s"><div class="ic"><svg><use href="#i-box"/></svg></div><h3>Stock toujours à jour</h3><p>Ajoutez de nouveaux produits, enregistrez vos entrées de stock et réceptionnez vos livraisons fournisseur.</p></article>
+      <article class="fc rv" style="--d:.16s"><div class="ic"><svg><use href="#i-scan"/></svg></div><h3>Scanner de codes-barres</h3><p>Scannez au lieu de chercher : plus rapide à la caisse, et moins d'erreurs.</p></article>
+      <article class="fc rv" style="--d:.24s"><div class="ic"><svg><use href="#i-bell"/></svg></div><h3>Alertes avant la rupture</h3><p>Fixez un seuil par produit et soyez prévenu quand il est temps de recommander.</p></article>
+      <article class="fc rv"><div class="ic"><svg><use href="#i-clock"/></svg></div><h3>Clôture de journée</h3><p>Fermez la caisse en un geste. Chaque journée est archivée avec son total et la personne qui l'a clôturée.</p></article>
+      <article class="fc rv" style="--d:.08s"><div class="ic"><svg><use href="#i-chart"/></svg></div><h3>Rapports clairs</h3><p>Ventes réalisées, panier moyen, évolution sur 7 ou 30 jours : l'essentiel d'un coup d'œil.</p></article>
+      <article class="fc rv" style="--d:.16s"><div class="ic"><svg><use href="#i-book"/></svg></div><h3>Carnet d'adresses clients</h3><p>Gardez le nom et le numéro de vos clients réguliers au même endroit que vos ventes.</p></article>
+      <article class="fc rv" style="--d:.24s"><div class="ic"><svg><use href="#i-moon"/></svg></div><h3>Confort et discrétion</h3><p>Mode sombre pour les longues journées, et un bouton pour masquer les montants quand quelqu'un regarde.</p></article>
+    </div>
+    <div class="wide rv">
+      <div>
+        <span class="eyebrow">Équipe et plusieurs boutiques</span>
+        <h3>Chacun voit ce qu'il doit voir, et rien de plus</h3>
+        <p>Donnez à chaque employé le bon profil. Le propriétaire garde l'accès total, délègue des droits précis et passe d'une boutique à l'autre depuis le même compte.</p>
+      </div>
+      <div class="roles">
+        <div class="role"><svg><use href="#i-cart"/></svg><div><b>Caissier</b><small>Vente seule</small></div></div>
+        <div class="role"><svg><use href="#i-box"/></svg><div><b>Gestionnaire</b><small>Stock et caisse</small></div></div>
+        <div class="role act"><svg><use href="#i-lock"/></svg><div><b>Administrateur</b><small>Accès total et délégation des droits</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMENT ÇA MARCHE ============ -->
+<style>
+.how{padding:90px 0 40px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;position:relative;counter-reset:s}
+.steps::before{content:"";position:absolute;left:16%;right:16%;top:38px;height:3px;border-radius:3px;background:repeating-linear-gradient(90deg,#bfe9cf 0 10px,transparent 10px 20px)}
+.st{position:relative;text-align:center;padding:0 10px}
+.st .num{position:relative;display:grid;place-items:center;width:76px;height:76px;border-radius:26px;margin:0 auto 20px;background:var(--g900);color:var(--lime);font-size:30px;font-weight:800;box-shadow:0 14px 30px -12px rgba(4,57,31,.7);transition:transform .3s}
+.st:hover .num{transform:scale(1.08) rotate(-4deg)}
+.st h3{font-size:20px;margin-bottom:8px;letter-spacing:-.01em}
+.st p{margin:0 auto;color:var(--muted);max-width:290px}
+@media(max-width:760px){.steps{grid-template-columns:1fr;gap:34px}.steps::before{display:none}}
+</style>
+<section class="how" id="comment">
+  <div class="wrap">
+    <div class="sec-h"><span class="eyebrow rv">Comment ça marche</span><h2 class="rv" style="--d:.06s">Prêt à vendre en trois étapes</h2></div>
+    <div class="steps">
+      <div class="st rv"><div class="num">1</div><h3>Installez l'application</h3><p>Touchez le bouton iPhone ou Android et ajoutez StockPilot à votre téléphone.</p></div>
+      <div class="st rv" style="--d:.12s"><div class="num">2</div><h3>Ajoutez vos produits</h3><p>Nom, prix de vente, prix d'achat et quantité en stock. Une fois, et c'est fait.</p></div>
+      <div class="st rv" style="--d:.24s"><div class="num">3</div><h3>Vendez et suivez</h3><p>Encaissez, clôturez la journée et consultez vos rapports quand vous voulez.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TARIFS ============ -->
+<style>
+.pricing{padding:90px 0 40px}
+.toggle{display:flex;width:max-content;margin:0 auto 38px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px}
+.toggle button{border:0;background:transparent;font:700 15px inherit;font-family:inherit;padding:11px 22px;border-radius:99px;cursor:pointer;color:var(--muted);transition:background .25s,color .25s}
+.toggle button.on{background:var(--g900);color:#fff}
+.toggle button small{color:var(--lime);font-weight:800;margin-left:6px}
+.toggle button:not(.on) small{color:var(--gt)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:28px;padding:32px 28px;transition:transform .3s,box-shadow .3s}
+.plan:hover{transform:translateY(-8px);box-shadow:0 30px 60px -30px rgba(4,57,31,.5)}
+.plan.best{background:linear-gradient(170deg,var(--g900),#052e19);color:#fff;border-color:transparent;transform:scale(1.03)}
+.plan.best:hover{transform:scale(1.03) translateY(-8px)}
+.plan .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--yellow);color:#241c00;font-weight:800;font-size:12.5px;padding:6px 16px;border-radius:99px;white-space:nowrap}
+.plan h3{font-size:22px;letter-spacing:-.01em}
+.plan .for{margin:4px 0 20px;color:var(--muted);font-size:14.5px}
+.plan.best .for{color:rgba(255,255,255,.92)}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price b{font-size:46px;letter-spacing:-.04em;line-height:1;font-weight:800;transition:opacity .2s}
+.price span{color:var(--muted);font-weight:600;font-size:14.5px}
+.plan.best .price span{color:rgba(255,255,255,.9)}
+.eco{min-height:22px;margin:6px 0 20px;font-size:13.5px;font-weight:700;color:var(--gt)}
+.plan.best .eco{color:var(--lime)}
+.plan ul{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:11px;flex:1}
+.plan li{display:flex;gap:10px;font-size:15px}
+.plan li svg{width:19px;height:19px;flex:none;margin-top:2px;color:var(--g600);background:#e5f8dc;border-radius:50%;padding:3px}
+.plan.best li svg{color:#062b12;background:var(--lime)}
+.plan .btn{justify-content:center;width:100%}
+.note{text-align:center;margin-top:26px;color:var(--muted);font-size:14.5px}
+@media(max-width:940px){.plans{grid-template-columns:1fr;max-width:480px;margin:0 auto}.plan.best{transform:none}.plan.best:hover{transform:translateY(-8px)}}
+</style>
+<section class="pricing" id="tarifs">
+  <div class="wrap">
+    <div class="sec-h"><span class="eyebrow rv">Tarifs</span><h2 class="rv" style="--d:.06s">Un plan pour chaque taille de boutique</h2><p class="rv" style="--d:.12s">Essayez tout gratuitement pendant 30 jours. Aucun paiement pour commencer.</p></div>
+    <div class="toggle rv" role="group" aria-label="Durée de l'abonnement"><button class="on" data-mode="m" aria-pressed="true">Mensuel</button><button data-mode="y" aria-pressed="false">Annuel<small>2 mois offerts</small></button></div>
+    <div class="plans">
+      <article class="plan rv">
+        <h3>Starter</h3><p class="for">Pour démarrer seul avec une boutique</p>
+        <div class="price"><b data-p="3000">3 000</b><span>FCFA / <i class="per" style="font-style:normal">mois</i></span></div>
+        <div class="eco" data-eco="3000"></div>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>1 boutique, 1 utilisateur</li>
+          <li><svg><use href="#i-check"/></svg>Jusqu'à 100 produits</li>
+          <li><svg><use href="#i-check"/></svg>Ventes illimitées</li>
+          <li><svg><use href="#i-check"/></svg>Clôture de journée</li>
+          <li><svg><use href="#i-check"/></svg>Rapports sur 7 jours</li>
+        </ul>
+        <a class="btn btn-dark" href="#telecharger">Commencer l'essai</a>
+      </article>
+      <article class="plan best rv" style="--d:.1s">
+        <span class="badge">Le plus choisi</span>
+        <h3>Pro</h3><p class="for">Pour une boutique avec une petite équipe</p>
+        <div class="price"><b data-p="5000">5 000</b><span>FCFA / <i class="per" style="font-style:normal">mois</i></span></div>
+        <div class="eco" data-eco="5000"></div>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>1 boutique, 3 utilisateurs</li>
+          <li><svg><use href="#i-check"/></svg>Produits illimités</li>
+          <li><svg><use href="#i-check"/></svg>Scanner et alertes de stock</li>
+          <li><svg><use href="#i-check"/></svg>Carnet d'adresses clients</li>
+          <li><svg><use href="#i-check"/></svg>Rapports sur 30 jours, avec marges</li>
+        </ul>
+        <a class="btn btn-lime" href="#telecharger">Commencer l'essai</a>
+      </article>
+      <article class="plan rv" style="--d:.2s">
+        <h3>Business</h3><p class="for">Pour plusieurs boutiques et une équipe</p>
+        <div class="price"><b data-p="15000">15 000</b><span>FCFA / <i class="per" style="font-style:normal">mois</i></span></div>
+        <div class="eco" data-eco="15000"></div>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Jusqu'à 5 boutiques</li>
+          <li><svg><use href="#i-check"/></svg>Utilisateurs illimités</li>
+          <li><svg><use href="#i-check"/></svg>Délégation des droits</li>
+          <li><svg><use href="#i-check"/></svg>Rapports complets, export Excel et PDF</li>
+          <li><svg><use href="#i-check"/></svg>Support WhatsApp prioritaire</li>
+        </ul>
+        <a class="btn btn-dark" href="#telecharger">Commencer l'essai</a>
+      </article>
+    </div>
+    <p class="note rv">Paiement par Mobile Money, carte bancaire ou autre moyen de paiement. Vos données restent toujours accessibles, même si vous ne renouvelez pas.</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<style>
+.faq{padding:90px 0 40px}
+.faqs{max-width:780px;margin:0 auto;display:grid;gap:12px}
+.q{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;border:0;background:none;font:700 17px inherit;font-family:inherit;padding:20px 22px;cursor:pointer;color:var(--ink)}
+.q button svg{width:22px;height:22px;flex:none;color:var(--g600);transition:transform .3s}
+.q.open button svg{transform:rotate(45deg)}
+.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.q.open .a{grid-template-rows:1fr}
+.q .a div{overflow:hidden}
+.q .a p{padding:0 22px 22px;color:var(--muted);font-size:16px}
+</style>
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="sec-h"><span class="eyebrow rv">Questions fréquentes</span><h2 class="rv" style="--d:.06s">Vous vous demandez peut-être…</h2></div>
+    <div class="faqs">
+      <div class="q rv"><button aria-expanded="false">Combien de temps dure l'essai gratuit ?<svg><use href="#i-plus"/></svg></button><div class="a"><div><p>30 jours, sans aucun paiement. Vous testez l'application avec vos vrais produits avant de choisir un plan.</p></div></div></div>
+      <div class="q rv"><button aria-expanded="false">Comment installer l'application ?<svg><use href="#i-plus"/></svg></button><div class="a"><div><p>Touchez le bouton « Télécharger pour iPhone » ou « Télécharger pour Android » depuis votre téléphone, puis suivez les étapes de la section Télécharger plus bas. Cela prend moins d'une minute.</p></div></div></div>
+      <div class="q rv"><button aria-expanded="false">Mes employés peuvent-ils utiliser l'application ?<svg><use href="#i-plus"/></svg></button><div class="a"><div><p>Oui. Vous créez des profils Caissier, Gestionnaire ou Administrateur, et chacun n'accède qu'à ce que vous avez autorisé. Le nombre d'utilisateurs dépend de votre plan.</p></div></div></div>
+      <div class="q rv"><button aria-expanded="false">Comment payer mon abonnement ?<svg><use href="#i-plus"/></svg></button><div class="a"><div><p>Par Mobile Money, par carte bancaire ou par un autre moyen de paiement proposé dans l'application. Vous pouvez payer au mois ou à l'année, avec deux mois offerts sur l'annuel.</p></div></div></div>
+      <div class="q rv"><button aria-expanded="false">Que se passe-t-il si j'oublie de renouveler ?<svg><use href="#i-plus"/></svg></button><div class="a"><div><p>Vous gardez quelques jours de répit, puis l'application passe en lecture seule : vous pouvez toujours consulter et exporter vos données. Dès que vous renouvelez, tout redevient disponible.</p></div></div></div>
+      <div class="q rv"><button aria-expanded="false">Puis-je changer de plan plus tard ?<svg><use href="#i-plus"/></svg></button><div class="a"><div><p>Oui, à tout moment depuis l'écran « Abonnement ». Passez au plan supérieur quand votre boutique grandit.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TÉLÉCHARGER ============ -->
+<style>
+.dl{padding:90px 0 80px}
+.dlbox{position:relative;overflow:hidden;background:radial-gradient(700px 400px at 85% 0,#0f7a43 0,transparent 60%),linear-gradient(160deg,var(--g900),#021f10);color:#fff;border-radius:40px;padding:68px 40px;text-align:center}
+.dlbox h2{font-size:clamp(30px,4.4vw,52px);line-height:1.08;letter-spacing:-.035em;font-weight:800;max-width:760px;margin:0 auto 14px}
+.dlbox>p{color:rgba(255,255,255,.96);font-size:18px;max-width:560px;margin:0 auto}
+.dlbox .cta-row{justify-content:center;margin:34px 0 14px}
+.dlbox .btn{min-height:60px;font-size:17px;padding:0 30px}
+.tips{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:780px;margin:42px auto 0;text-align:left}
+.tip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:22px 24px}
+.tip h3{font-size:17px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.tip h3 svg{width:20px;height:20px;color:var(--lime)}
+.tip ol{margin:0;padding-left:20px;color:rgba(255,255,255,.96);font-size:15px;display:grid;gap:5px}
+.ring{position:absolute;border-radius:50%;border:2px solid rgba(88,226,28,.25);animation:ring 6s linear infinite}
+.r1{width:420px;height:420px;left:-140px;top:-160px}
+.r2{width:300px;height:300px;right:-90px;bottom:-120px;animation-delay:-3s}
+@keyframes ring{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+@media(max-width:700px){.dlbox{padding:52px 22px;border-radius:30px}.tips{grid-template-columns:1fr}.dlbox .btn{width:100%;justify-content:center}}
+</style>
+<section class="dl" id="telecharger">
+  <div class="wrap">
+    <div class="dlbox rv">
+      <span class="ring r1"></span><span class="ring r2"></span>
+      <h2>Prenez le contrôle de votre boutique dès aujourd'hui</h2>
+      <p>30 jours d'essai gratuit. Choisissez votre téléphone et installez StockPilot en moins d'une minute.</p>
+      <div class="cta-row">
+        <a class="btn btn-lime dl-ios" href="https://stock-pilot-six-sand.vercel.app" target="_blank" rel="noopener"><svg><use href="#i-phone"/></svg>Télécharger pour iPhone</a>
+        <a class="btn btn-yellow dl-android" href="https://stock-pilot-six-sand.vercel.app" target="_blank" rel="noopener"><svg><use href="#i-phone"/></svg>Télécharger pour Android</a>
+      </div>
+      <div class="tips">
+        <div class="tip"><h3><svg><use href="#i-phone"/></svg>Sur iPhone</h3><ol><li>Ouvrez le lien dans Safari.</li><li>Touchez le bouton Partager.</li><li>Choisissez « Sur l'écran d'accueil ».</li></ol></div>
+        <div class="tip"><h3><svg><use href="#i-phone"/></svg>Sur Android</h3><ol><li>Ouvrez le lien dans Chrome.</li><li>Touchez le menu (trois points).</li><li>Choisissez « Installer l'application ».</li></ol></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="padding:0 0 46px;text-align:center;color:var(--muted);font-size:14.5px">
+  <div class="wrap"><strong style="color:var(--ink)">StockPilot</strong> · Gestion de stock et de caisse · © 2026</div>
+</footer>
+
+<script>
+/* ===== LIENS DE TÉLÉCHARGEMENT : modifiez uniquement ces deux lignes ===== */
+var LIEN_IPHONE  = "https://stock-pilot-six-sand.vercel.app";
+var LIEN_ANDROID = "https://stock-pilot-six-sand.vercel.app"; /* à remplacer quand le lien Android sera prêt */
+/* ======================================================================== */
+(function(){
+  var lang='fr',mode='m';
+  document.querySelectorAll('.dl-ios').forEach(function(a){a.href=LIEN_IPHONE});
+  document.querySelectorAll('.dl-android').forEach(function(a){a.href=LIEN_ANDROID});
+
+  /* met en avant le bouton du téléphone du visiteur */
+  var ua=navigator.userAgent||'';
+  var cible=/iPhone|iPad|iPod/i.test(ua)?'.dl-ios':(/Android/i.test(ua)?'.dl-android':null);
+  if(cible){var h=document.querySelector('.hero '+cible);if(h)h.classList.add('rec')}
+
+  /* barre de navigation */
+  var nav=document.getElementById('nav');
+  function onScroll(){nav.classList.toggle('solid',window.scrollY>40)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* apparition au défilement */
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add('in')})}
+
+  /* compteur animé du téléphone */
+  var cnt=document.getElementById('count'),cible2=125000;
+  function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,lang==='en'?',':' ')}
+  function run(){
+    var t0=null,dur=1800;
+    function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/dur,1),e=1-Math.pow(1-p,3);cnt.textContent=fmt(Math.round(cible2*e));if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step);
+  }
+  run();setInterval(run,12000);
+
+  /* bascule mensuel / annuel */
+  var btns=document.querySelectorAll('.toggle button');
+  function setMode(m){
+    mode=m;
+    btns.forEach(function(b){var on=b.dataset.mode===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+    document.querySelectorAll('[data-p]').forEach(function(el){
+      var base=+el.dataset.p,val=m==='y'?base*10:base;
+      el.textContent=fmt(val).replace(' ',' ');
+    });
+    document.querySelectorAll('.per').forEach(function(el){el.textContent=m==='y'?(lang==='en'?'year':'an'):(lang==='en'?'month':'mois')});
+    document.querySelectorAll('[data-eco]').forEach(function(el){
+      var base=+el.dataset.eco;
+      el.textContent=m==='y'?((lang==='en'?'You save ':'Vous économisez ')+fmt(base*2).replace(' ',' ')+' FCFA'):'';
+    });
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode)})});
+
+  /* questions fréquentes */
+  document.querySelectorAll('.q button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var q=b.parentElement,open=q.classList.toggle('open');b.setAttribute('aria-expanded',open);
+    });
+  });
+
+  /* ===== LANGUES FR / EN ===== */
+  var EN={
+    "Fonctions":"Features","Comment ça marche":"How it works","Tarifs":"Pricing","Questions":"FAQ","Télécharger":"Download",
+    "30 jours d'essai gratuit, sans paiement":"30-day free trial, no payment",
+    "Votre stock et votre caisse,":"Your stock and your till,",
+    "enfin sous contrôle":"finally under control",
+    "StockPilot est l'application de gestion de stock et de caisse pensée pour les boutiques. Vendez en quelques touches, suivez vos produits et sachez chaque soir combien vous avez gagné.":"StockPilot is the stock and till management app built for shops. Sell in a few taps, track your products and know every evening how much you earned.",
+    "Télécharger pour iPhone":"Download for iPhone","Télécharger pour Android":"Download for Android",
+    "Installation en moins d'une minute, directement depuis votre téléphone":"Installs in under a minute, straight from your phone",
+    "Vente enregistrée":"Sale recorded","Le stock se met à jour":"Stock updates itself",
+    "Alerte de stock":"Stock alert","Pensez à réapprovisionner":"Time to restock",
+    "Ventes du jour":"Today's sales","Essai gratuit · 30 jours restants":"Free trial · 30 days left",
+    "Ventes réalisées":"Sales made","Panier moyen":"Average basket","Évolution des ventes":"Sales trend",
+    "Nouvelle vente":"New sale","Panier en cours":"Current basket","Savon de ménage":"Household soap",
+    "Riz 5 kg":"Rice 5 kg","Huile 1 L":"Oil 1 L","H":"O","Encaisser":"Charge","Inventaire":"Inventory",
+    "3 articles en gestion":"3 items managed","48 en stock":"48 in stock","22 en stock":"22 in stock","3 en stock":"3 in stock",
+    "Sous le seuil d'alerte":"Below alert level",
+    "Aperçu illustratif, données d'exemple":"Illustrative preview, sample data",
+    "Pourquoi StockPilot":"Why StockPilot",
+    "Fini le cahier qui se perd":"No more lost notebooks",
+    "et les comptes qui ne tombent pas juste":"and accounts that never add up",
+    "Un seul outil, dans votre poche, pour savoir ce qui entre, ce qui sort et ce qu'il reste en rayon.":"One tool, in your pocket, to know what comes in, what goes out and what is left on the shelf.",
+    "Avant":"Before",
+    "Des ruptures découvertes trop tard":"Stock-outs found too late",
+    "Un client demande un produit, et il n'y en a plus depuis une semaine.":"A customer asks for a product, and it has been gone for a week.",
+    "Une caisse qu'on ne comprend plus":"A till nobody can make sense of",
+    "On compte, on recompte, et la journée se termine sans savoir ce qu'on a vraiment gagné.":"You count, you recount, and the day ends without knowing what you really earned.",
+    "Avec StockPilot":"With StockPilot",
+    "Chaque vente met le stock à jour":"Every sale updates your stock",
+    "Vous voyez vos ventes du jour, vos produits qui baissent et votre bénéfice, sans calcul à la main.":"See today's sales, the products running low and your profit, with no manual calculation.",
+    "Tout ce qu'il faut pour tenir votre boutique":"Everything you need to run your shop",
+    "Simple à prendre en main, complet quand votre activité grandit.":"Easy to pick up, complete as your business grows.",
+    "Vente en quelques touches":"Sell in a few taps",
+    "Touchez un produit pour l'ajouter au panier, encaissez, et le stock descend tout seul.":"Tap a product to add it to the basket, charge the customer, and the stock goes down by itself.",
+    "Stock toujours à jour":"Stock always up to date",
+    "Ajoutez de nouveaux produits, enregistrez vos entrées de stock et réceptionnez vos livraisons fournisseur.":"Add new products, record stock coming in and receive your supplier deliveries.",
+    "Scanner de codes-barres":"Barcode scanner",
+    "Scannez au lieu de chercher : plus rapide à la caisse, et moins d'erreurs.":"Scan instead of searching: faster at the till, with fewer mistakes.",
+    "Alertes avant la rupture":"Alerts before you run out",
+    "Fixez un seuil par produit et soyez prévenu quand il est temps de recommander.":"Set a threshold per product and get warned when it is time to reorder.",
+    "Clôture de journée":"End-of-day closing",
+    "Fermez la caisse en un geste. Chaque journée est archivée avec son total et la personne qui l'a clôturée.":"Close the till in one tap. Each day is archived with its total and the person who closed it.",
+    "Rapports clairs":"Clear reports",
+    "Ventes réalisées, panier moyen, évolution sur 7 ou 30 jours : l'essentiel d'un coup d'œil.":"Sales made, average basket, 7 or 30-day trend: the essentials at a glance.",
+    "Carnet d'adresses clients":"Customer address book",
+    "Gardez le nom et le numéro de vos clients réguliers au même endroit que vos ventes.":"Keep the name and number of your regular customers in the same place as your sales.",
+    "Confort et discrétion":"Comfort and privacy",
+    "Mode sombre pour les longues journées, et un bouton pour masquer les montants quand quelqu'un regarde.":"Dark mode for long days, and a button to hide the amounts when someone is looking.",
+    "Équipe et plusieurs boutiques":"Team and multiple shops",
+    "Chacun voit ce qu'il doit voir, et rien de plus":"Everyone sees what they need to see, nothing more",
+    "Donnez à chaque employé le bon profil. Le propriétaire garde l'accès total, délègue des droits précis et passe d'une boutique à l'autre depuis le même compte.":"Give each employee the right profile. The owner keeps full access, delegates specific rights and switches between shops from the same account.",
+    "Caissier":"Cashier","Vente seule":"Sales only","Gestionnaire":"Manager","Stock et caisse":"Stock and till",
+    "Administrateur":"Administrator","Accès total et délégation des droits":"Full access and rights delegation",
+    "Prêt à vendre en trois étapes":"Ready to sell in three steps",
+    "Installez l'application":"Install the app",
+    "Touchez le bouton iPhone ou Android et ajoutez StockPilot à votre téléphone.":"Tap the iPhone or Android button and add StockPilot to your phone.",
+    "Ajoutez vos produits":"Add your products",
+    "Nom, prix de vente, prix d'achat et quantité en stock. Une fois, et c'est fait.":"Name, selling price, purchase price and quantity in stock. Once, and you're done.",
+    "Vendez et suivez":"Sell and track",
+    "Encaissez, clôturez la journée et consultez vos rapports quand vous voulez.":"Charge customers, close the day and check your reports whenever you like.",
+    "Un plan pour chaque taille de boutique":"A plan for every shop size",
+    "Essayez tout gratuitement pendant 30 jours. Aucun paiement pour commencer.":"Try everything free for 30 days. No payment to get started.",
+    "Mensuel":"Monthly","Annuel":"Yearly","2 mois offerts":"2 months free",
+    "Pour démarrer seul avec une boutique":"To start on your own with one shop",
+    "1 boutique, 1 utilisateur":"1 shop, 1 user","Jusqu'à 100 produits":"Up to 100 products","Ventes illimitées":"Unlimited sales",
+    "Rapports sur 7 jours":"7-day reports",
+    "Le plus choisi":"Most popular",
+    "Pour une boutique avec une petite équipe":"For a shop with a small team",
+    "1 boutique, 3 utilisateurs":"1 shop, 3 users","Produits illimités":"Unlimited products",
+    "Scanner et alertes de stock":"Scanner and stock alerts",
+    "Rapports sur 30 jours, avec marges":"30-day reports, with margins",
+    "Pour plusieurs boutiques et une équipe":"For several shops and a team",
+    "Jusqu'à 5 boutiques":"Up to 5 shops","Utilisateurs illimités":"Unlimited users",
+    "Délégation des droits":"Rights delegation",
+    "Rapports complets, export Excel et PDF":"Full reports, Excel and PDF export",
+    "Support WhatsApp prioritaire":"Priority WhatsApp support",
+    "Commencer l'essai":"Start the free trial",
+    "Paiement par Mobile Money, carte bancaire ou autre moyen de paiement. Vos données restent toujours accessibles, même si vous ne renouvelez pas.":"Pay by Mobile Money, bank card or another payment method. Your data always stays accessible, even if you do not renew.",
+    "Questions fréquentes":"Frequently asked questions",
+    "Vous vous demandez peut-être…":"You may be wondering…",
+    "Combien de temps dure l'essai gratuit ?":"How long does the free trial last?",
+    "30 jours, sans aucun paiement. Vous testez l'application avec vos vrais produits avant de choisir un plan.":"30 days, with no payment at all. You test the app with your real products before choosing a plan.",
+    "Comment installer l'application ?":"How do I install the app?",
+    "Touchez le bouton « Télécharger pour iPhone » ou « Télécharger pour Android » depuis votre téléphone, puis suivez les étapes de la section Télécharger plus bas. Cela prend moins d'une minute.":"Tap the “Download for iPhone” or “Download for Android” button from your phone, then follow the steps in the Download section below. It takes less than a minute.",
+    "Mes employés peuvent-ils utiliser l'application ?":"Can my employees use the app?",
+    "Oui. Vous créez des profils Caissier, Gestionnaire ou Administrateur, et chacun n'accède qu'à ce que vous avez autorisé. Le nombre d'utilisateurs dépend de votre plan.":"Yes. You create Cashier, Manager or Administrator profiles, and each person only accesses what you allow. The number of users depends on your plan.",
+    "Comment payer mon abonnement ?":"How do I pay for my subscription?",
+    "Par Mobile Money, par carte bancaire ou par un autre moyen de paiement proposé dans l'application. Vous pouvez payer au mois ou à l'année, avec deux mois offerts sur l'annuel.":"By Mobile Money, bank card or another payment method offered in the app. You can pay monthly or yearly, with two months free on the yearly plan.",
+    "Que se passe-t-il si j'oublie de renouveler ?":"What happens if I forget to renew?",
+    "Vous gardez quelques jours de répit, puis l'application passe en lecture seule : vous pouvez toujours consulter et exporter vos données. Dès que vous renouvelez, tout redevient disponible.":"You get a few days of grace, then the app switches to read-only: you can still view and export your data. As soon as you renew, everything is available again.",
+    "Puis-je changer de plan plus tard ?":"Can I change plan later?",
+    "Oui, à tout moment depuis l'écran « Abonnement ». Passez au plan supérieur quand votre boutique grandit.":"Yes, at any time from the “Subscription” screen. Move up a plan when your shop grows.",
+    "Prenez le contrôle de votre boutique dès aujourd'hui":"Take control of your shop today",
+    "30 jours d'essai gratuit. Choisissez votre téléphone et installez StockPilot en moins d'une minute.":"30-day free trial. Choose your phone and install StockPilot in under a minute.",
+    "Sur iPhone":"On iPhone","Sur Android":"On Android",
+    "Ouvrez le lien dans Safari.":"Open the link in Safari.",
+    "Touchez le bouton Partager.":"Tap the Share button.",
+    "Choisissez « Sur l'écran d'accueil ».":"Choose “Add to Home Screen”.",
+    "Ouvrez le lien dans Chrome.":"Open the link in Chrome.",
+    "Touchez le menu (trois points).":"Tap the menu (three dots).",
+    "Choisissez « Installer l'application ».":"Choose “Install app”.",
+    "· Gestion de stock et de caisse · © 2026":"· Stock and till management · © 2026"
+  };
+  var tn=[];
+  (function(){
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;
+    while((n=w.nextNode())){
+      var par=n.parentNode;
+      if(!par||/^(SCRIPT|STYLE)$/i.test(par.nodeName)||par.closest('svg,.per,[data-p],[data-eco],#count,#langbtn'))continue;
+      var raw=n.nodeValue,t=raw.trim();
+      if(!t)continue;
+      var m=raw.match(/^(\s*)[\s\S]*?(\s*)$/);
+      tn.push({n:n,fr:t,a:m[1],b:m[2]});
+    }
+  })();
+  function applyLang(l){
+    lang=l;
+    document.documentElement.lang=l;
+    tn.forEach(function(o){o.n.nodeValue=o.a+(l==='en'?(EN[o.fr]||o.fr):o.fr)+o.b});
+    document.title=l==='en'?'StockPilot · Manage your stock and till from your phone':'StockPilot · Gérez votre stock et votre caisse depuis votre téléphone';
+    var lb=document.getElementById('langbtn');
+    lb.querySelector('span').textContent=l==='en'?'FR':'EN';
+    lb.setAttribute('aria-label',l==='en'?'Passer en français':'Switch to English');
+    document.querySelector('.logo').setAttribute('aria-label',l==='en'?'StockPilot, home':'StockPilot, accueil');
+    document.querySelector('.toggle').setAttribute('aria-label',l==='en'?'Subscription length':"Durée de l'abonnement");
+    document.getElementById('navdl').setAttribute('aria-label',l==='en'?'Download':'Télécharger');
+    setMode(mode);
+    try{localStorage.setItem('sp_lang',l)}catch(e){}
+  }
+  var saved=null;try{saved=localStorage.getItem('sp_lang')}catch(e){}
+  var nl=((navigator.languages&&navigator.languages[0])||navigator.language||'fr').toLowerCase();
+  applyLang(saved==='en'||saved==='fr'?saved:(nl.indexOf('en')===0?'en':'fr'));
+  document.getElementById('langbtn').addEventListener('click',function(){applyLang(lang==='fr'?'en':'fr')});
+})();
+</script>
+</body>
+</html>
